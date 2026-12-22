@@ -3,7 +3,7 @@
   var E = window.HSMGlobe, LAND = window.HSMLand, DEG = E.DEG, TAU = Math.PI * 2;
   var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var PLACES = [
-    { name: 'Muscat', years: '2000 to 2014', lat: 23.59, lon: 58.41, note: 'Where I grew up, at Indian School Al Seeb, among people from many cultures. Still my favourite place to live.' },
+    { name: 'Muscat', years: 'Until 2014', lat: 23.59, lon: 58.41, note: 'Where I grew up, at Indian School Al Seeb, among people from many cultures. Still my favourite place to live.' },
     { name: 'Salem', years: '2014 to 2022', lat: 11.66, lon: 78.15, below: true, note: 'High school, then my degree in Computer Science and Engineering.' },
     { name: 'Bengaluru', years: '2022 to 2024', lat: 12.97, lon: 77.59, note: "My Master's in Data Science, and a year at Continental." },
     { name: 'Sydney', years: '2026 to now', lat: -33.87, lon: 151.21, note: 'Home now. Building AI tools and teaching people to use them.' }
