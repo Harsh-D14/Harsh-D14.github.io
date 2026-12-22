@@ -6,7 +6,7 @@ https://harsh-d14.github.io.
 ## Structure
 
 ```
-index.html              Home page
+index.html              Home page (styles and script: shared/next.css, shared/next.js)
 projects.html           Projects page, project data lives in its script
 assets/images/          Site-wide images (profile photo, logos)
 projects/<name>/        One folder per project
