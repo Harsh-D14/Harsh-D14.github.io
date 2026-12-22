@@ -1,5 +1,5 @@
 /* Shared Earth renderer: the WebGL globe, the real sun position and the atmosphere.
-   Used by the World view (world.js) and the Summary view background (summary-globe.js). No dependencies. */
+   Used by the World view (world.js) and the homepage (next.js). No dependencies. */
 (function () {
   var DEG = Math.PI / 180;
   var FOV = 30 * DEG;

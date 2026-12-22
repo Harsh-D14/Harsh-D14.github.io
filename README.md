@@ -7,20 +7,19 @@ https://harsh-d14.github.io.
 
 ```
 index.html              Home page (styles and script: shared/next.css, shared/next.js)
-projects.html           Projects page, project data lives in its script
+projects.html           Projects page, plain HTML, pictures in shared/img
+resume/index.html       Resume, prints to PDF (shared/pages.css)
+world/index.html        The full globe
+creative/               Redirects to the homepage (old page retired Dec 2026)
 assets/images/          Site-wide images (profile photo, logos)
-projects/<name>/        One folder per project
-    thumbnail.jpg       Card image, required
-    image1.jpg ...      Gallery images, listed in projects.html
+projects/<name>/        Original full-size pictures, not used by the pages
 ```
 
 ## Adding a project
 
-1. Create `projects/<name>/` using lowercase words joined by hyphens.
-2. Add `thumbnail.jpg` and any gallery images.
-3. Add an entry to the `projects` array in `projects.html`, with
-   `folder: 'projects/<name>'` and the gallery file names in `images`.
-   Optional links: `githubLink`, `articleLink`, `liveLink`.
+1. Put its pictures in `shared/img/`.
+2. In `projects.html`, copy an `<article>` (with a picture) or an `<li>` (text only) and edit it.
+   `data-set` lists the pictures that open when it is clicked, separated by `|`.
 
 ## Running locally
 

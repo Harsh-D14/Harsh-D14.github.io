@@ -1,0 +1,58 @@
+/* Resume and Projects pages. Loaded after next.css. */
+body > nav { max-width: 1200px; margin: 0 auto; }
+.nb { white-space: nowrap; }
+nav [aria-current] { font-weight: 700; text-decoration: underline; }
+button.btn { font: 600 16px/1.55 inherit; font-family: inherit; border: 0; background: none; color: inherit; cursor: pointer; }
+.page-head { padding-top: clamp(40px, 7vw, 88px); padding-bottom: clamp(16px, 3vw, 32px); }
+.page-head h1 { font-size: clamp(40px, 6.4vw, 80px); }
+.lede { font-size: clamp(18px, 1.7vw, 21px); max-width: 62ch; margin-top: 18px; }
+.soft { color: var(--soft); margin-top: 4px; }
+.print-only { display: none; }
+#experience { padding-top: clamp(40px, 6vw, 72px); }
+#experience h2 { margin-bottom: 28px; }
+.job div > p:not(.org) { margin-top: 12px; }
+.page-head ~ .two { padding-bottom: 24px; }
+.skills { padding-top: 32px; padding-bottom: clamp(64px, 9vw, 120px); }
+.skills h2 { font-size: clamp(26px, 3vw, 34px); margin-bottom: 22px; }
+.skills dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px clamp(24px, 4vw, 48px); margin-bottom: 28px; }
+
+.projects section { padding-top: clamp(40px, 5vw, 64px); }
+.projects section:last-of-type { padding-bottom: clamp(64px, 9vw, 120px); }
+.projects section > h2 { margin-bottom: 28px; }
+.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 48px clamp(20px, 4vw, 48px); margin-bottom: 44px; }
+.cards.one { grid-template-columns: 1fr; }
+.cards p { margin-top: 8px; max-width: 58ch; }
+.shot { position: relative; display: block; width: 100%; height: clamp(220px, 27vw, 340px); padding: 0; border: 0; border-radius: 6px; overflow: hidden; background: #d5dee6; cursor: zoom-in; margin-bottom: 18px; }
+.one .shot { height: auto; aspect-ratio: 32 / 9; }
+.shot img { height: 100%; object-fit: cover; object-position: top; }
+.shot > span { position: absolute; right: 10px; bottom: 10px; background: #14202bd9; color: #fff; font: 600 14px/1 "Schibsted Grotesk", system-ui, sans-serif; padding: 7px 10px; border-radius: 5px; }
+.phones { display: flex; justify-content: center; gap: 5%; background: #3f3fa6; padding: 26px 8% 0; }
+.phones img { width: 26%; height: auto; align-self: flex-start; border-radius: 10px 10px 0 0; box-shadow: 0 0 0 2px #ffffff40; }
+@media (min-width: 761px) { .projects .more { grid-template-columns: repeat(3, 1fr); margin-bottom: 0; } }
+.tech { color: var(--soft); font-size: 15px; }
+.cards .links { margin-top: 12px; }
+.fact .big { display: flex; flex-direction: column; justify-content: center; height: clamp(220px, 27vw, 340px); max-width: none; margin: 0 0 18px; padding: 0 clamp(20px, 3vw, 40px); border-radius: 6px; background: var(--ink); color: #fff; font-size: 21px; }
+.fact .big b { font-size: clamp(72px, 10vw, 132px); line-height: 1; letter-spacing: -.04em; color: #ff7a4a; }
+dialog { border: 0; padding: 0; border-radius: 8px; background: var(--ink); color: #fff; max-width: min(94vw, 1200px); }
+dialog::backdrop { background: #04060bd9; }
+dialog img { width: auto; max-width: 100%; max-height: 78vh; margin: 0 auto; }
+dialog p { display: flex; align-items: center; justify-content: center; gap: 14px; padding: 12px; }
+dialog button { font: inherit; font-weight: 600; color: inherit; background: none; border: 0; box-shadow: inset 0 0 0 1px #ffffff66; border-radius: 6px; padding: 8px 14px; cursor: pointer; }
+dialog [hidden] { display: none; }
+
+@media (max-width: 760px) {
+  .cards, .skills dl { grid-template-columns: 1fr; }
+  .one .shot { aspect-ratio: 16 / 9; }
+}
+@media print {
+  @page { size: A4; margin: 14mm; }
+  body { background: #fff; font-size: 10.5pt; line-height: 1.4; }
+  nav, footer, .actions, .skip, .skills > p { display: none; }
+  .print-only { display: block; margin-top: 6px; }
+  .wrap { max-width: none; padding: 0; }
+  .page-head h1 { font-size: 26pt; } .lede { font-size: 11pt; margin-top: 6px; }
+  h2, .two h2, .skills h2 { font-size: 15pt; margin: 0 0 6px !important; } h3 { font-size: 11.5pt; }
+  #experience, .two, .skills { padding: 14px 0 0 !important; }
+  .job { grid-template-columns: 38mm 1fr; padding: 8px 0; break-inside: avoid; } .job ul { margin-top: 4px; } .job li { margin-bottom: 1px; }
+  .two { gap: 24px; } .two h3 { margin-top: 6px; } .skills dl { gap: 2px 20px; margin: 0; } dd { margin-bottom: 4px; }
+}

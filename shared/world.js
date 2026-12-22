@@ -18,7 +18,8 @@
     { name: 'Perth', tz: 'Australia/Perth', lat: -31.95, lon: 115.86, side: 'left' },
     { name: 'Darwin', tz: 'Australia/Darwin', lat: -12.46, lon: 130.84 },
     { name: 'Bengaluru', tz: 'Asia/Kolkata', lat: 12.97, lon: 77.59, mine: true },
-    { name: 'Zurich', tz: 'Europe/Zurich', lat: 47.37, lon: 8.54, mine: true },
+    { name: 'Salem', tz: 'Asia/Kolkata', lat: 11.66, lon: 78.15, mine: true },
+    { name: 'Zurich', tz: 'Europe/Zurich', lat: 47.37, lon: 8.54 },
     { name: 'London', tz: 'Europe/London', lat: 51.51, lon: -0.13, side: 'left' },
     { name: 'Muscat', tz: 'Asia/Muscat', lat: 23.59, lon: 58.41, mine: true, side: 'left' },
     { name: 'Singapore', tz: 'Asia/Singapore', lat: 1.35, lon: 103.82 },
@@ -40,7 +41,7 @@
   var clockEl = document.getElementById('clock'), loadingEl = document.getElementById('loading');
 
   var W = 0, H = 0, dpr = 1, R = 0, CX = 0, CY = 0;
-  var theta = 0.6, sunMode = false, sunMix = 0, paused = reduce;
+  var theta = -100 * DEG, sunMode = false, sunMix = 0, paused = reduce;
   var tilted = true, roll = ROLL; // roll eases towards ROLL or 0 when Tilt is switched
   var pitch = PITCH, vel = 0;     // drag tilt, and fling speed in radians per second
   var drag = null;                // { x, y, t } while the pointer holds the globe

@@ -3,20 +3,29 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>World · Harshvardan S M</title>
+<title>Globe, Harshvardan S M</title>
+<link rel="icon" href="../assets/images/profile.png" type="image/png">
 <meta name="description" content="A spinning globe with live local times pinned on cities, and a mode that shows the real sunlight for right now.">
 <meta name="theme-color" content="#04060B">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <a class="skip" href="#controls">Skip to globe controls</a>
-<div class="viewbar"><div class="viewbar-inner"><span class="viewbar-label">View</span><nav class="viewbar-links" aria-label="Portfolio view"><a href="../index.html">Summary</a><a href="../resume/index.html">Resume</a><a href="../creative/index.html">Creative</a><a href="index.html" aria-current="page">World</a></nav></div></div>
+<nav aria-label="Main">
+  <a class="name" href="../index.html">Harshvardan S M</a>
+  <ul>
+    <li><a href="../index.html">Home</a></li>
+    <li><a href="../projects.html">Projects</a></li>
+    <li><a href="../resume/index.html">Resume</a></li>
+    <li><a href="../world/index.html" aria-current="page">Globe</a></li>
+  </ul>
+</nav>
 
 <main id="main">
-  <h1 class="visually-hidden">World view, local times around the globe</h1>
+  <h1 class="visually-hidden">Globe, local times around the globe</h1>
   <canvas id="space" aria-hidden="true"></canvas>
   <canvas id="globe" tabindex="0" role="img" aria-label="A spinning globe of the Earth with local times pinned on cities. Drag it or use the arrow keys to turn it."></canvas>
   <div id="pins" aria-hidden="true"></div>
