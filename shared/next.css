@@ -66,7 +66,7 @@ h1 { font-size: clamp(30px, 4.1vw, 54px); line-height: 1.06; font-weight: 700; }
 .earth-copy > p { margin: 16px 0; color: #c3ccd8; }
 .places button { display: grid; grid-template-columns: 1fr auto; gap: 0 12px; width: 100%; text-align: left; font: inherit; color: inherit; background: none; border: 0; border-top: 1px solid #ffffff2b; padding: 13px 0; cursor: pointer; }
 .places b { font-size: 19px; }
-.places time { color: #ff9a75; font-variant-numeric: tabular-nums; }
+.places span { color: #ff9a75; font-variant-numeric: tabular-nums; }
 .places small { grid-column: 1 / -1; font-size: 15px; line-height: 1.45; color: #a9b3c2; }
 .places button:hover b, .places button[aria-pressed=true] b { color: #ff9a75; }
 #earth :focus-visible { outline-color: #ff9a75; }
