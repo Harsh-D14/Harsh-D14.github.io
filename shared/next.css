@@ -45,8 +45,10 @@ h1 { font-size: clamp(30px, 4.1vw, 54px); line-height: 1.06; font-weight: 700; }
 .lead img { height: auto; aspect-ratio: 32 / 9; }
 .lead > div { margin-top: 20px; }
 .lead h3 { font-size: 28px; }
-.pair { display: grid; grid-template-columns: 1.25fr 1fr; gap: 40px clamp(20px, 4vw, 48px); margin: 56px 0; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 40px clamp(20px, 4vw, 48px); margin: 56px 0; }
 .pair img { height: clamp(220px, 27vw, 340px); margin-bottom: 18px; }
+.pair .phones { display: flex; justify-content: center; gap: 5%; height: clamp(220px, 27vw, 340px); margin-bottom: 18px; padding: 26px 8% 0; border-radius: 6px; overflow: hidden; background: #3f3fa6; }
+#work .pair .phones img { width: 26%; height: auto; margin: 0; align-self: flex-start; border-radius: 10px 10px 0 0; box-shadow: 0 0 0 2px #ffffff40; }
 .more { display: grid; grid-template-columns: 1fr 1fr; column-gap: clamp(20px, 4vw, 48px); margin-bottom: 36px; }
 .more li { border-top: 1px solid var(--line); padding: 20px 0 26px; }
 
