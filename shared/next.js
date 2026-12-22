@@ -3,10 +3,10 @@
   var E = window.HSMGlobe, LAND = window.HSMLand, DEG = E.DEG, TAU = Math.PI * 2;
   var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var PLACES = [
-    { name: 'Muscat', years: 'Until 2014', lat: 23.59, lon: 58.41, note: 'Where I grew up, at Indian School Al Seeb, among people from many cultures. Still my favourite place to live.' },
-    { name: 'Salem', years: '2014 to 2022', lat: 11.66, lon: 78.15, below: true, note: 'High school, then my degree in Computer Science and Engineering.' },
-    { name: 'Bengaluru', years: '2022 to 2024', lat: 12.97, lon: 77.59, note: "My Master's in Data Science, and a year at Continental." },
-    { name: 'Sydney', years: '2026 to now', lat: -33.87, lon: 151.21, note: 'Home now. Building AI tools and teaching people to use them.' }
+    { name: 'Muscat', tz: 'Asia/Muscat', lat: 23.59, lon: 58.41, note: 'Where I grew up, among people from many cultures. Still my favourite place to live.' },
+    { name: 'Salem', tz: 'Asia/Kolkata', lat: 11.66, lon: 78.15, below: true, note: 'My Bachelor\'s in Computer Science and Engineering.' },
+    { name: 'Bengaluru', tz: 'Asia/Kolkata', lat: 12.97, lon: 77.59, note: "My Master's in Data Science, and a year at Continental." },
+    { name: 'Sydney', tz: 'Australia/Sydney', lat: -33.87, lon: 151.21, note: 'Home now. Building AI tools and teaching people to use them.' }
   ];
   PLACES.forEach(function (p) { p.v = E.vec(p.lat * DEG, p.lon * DEG); });
   var ease = function (k) { k = Math.max(0, Math.min(1, k)); return k * k * (3 - 2 * k); };
@@ -103,12 +103,13 @@
     var sec = document.getElementById('earth'), cv = document.getElementById('globe'), space = document.getElementById('space'), sx = space.getContext('2d');
     var pins = document.getElementById('pins'), list = document.getElementById('places');
     var globe = E.create(cv, { day: 'shared/img/world/earth-day-2k.jpg', night: 'shared/img/world/earth-night-2k.jpg' });
-    var W, H, dpr, stars, theta = -122 * DEG, pitch = -.08, vel = 0, goal = null, drag = null, last = 0;
+    var W, H, dpr, stars, theta = -122 * DEG, pitch = -.08, vel = 0, goal = null, drag = null, last = 0, minute = '';
 
     PLACES.forEach(function (p) {
+      p.fmt = new Intl.DateTimeFormat('en-AU', { hour: 'numeric', minute: '2-digit', timeZone: p.tz });
       var b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-pressed', 'false');
-      b.innerHTML = '<b></b><span></span><small></small>';
-      b.querySelector('b').textContent = p.name; b.querySelector('small').textContent = p.note; b.querySelector('span').textContent = p.years;
+      b.innerHTML = '<b></b><time></time><small></small>';
+      b.querySelector('b').textContent = p.name; b.querySelector('small').textContent = p.note; p.time = b.querySelector('time');
       b.onclick = function () { mark(p); go(p); };
       p.btn = b; list.appendChild(b);
       p.pin = document.createElement('div'); p.pin.className = p.below ? 'pin below' : 'pin'; p.pin.innerHTML = '<span></span>'; p.pin.firstChild.textContent = p.name; pins.appendChild(p.pin);
@@ -141,6 +142,8 @@
           p.pin.style.opacity = o; p.pin.style.transform = 'translate(' + s.x.toFixed(1) + 'px,' + s.y.toFixed(1) + 'px)';
         });
       }
+      var mm = String(Math.floor(ms / 60000));
+      if (mm !== minute) { minute = mm; PLACES.forEach(function (p) { p.time.textContent = p.fmt.format(ms); }); }
     }
     if (!globe.ok) pins.hidden = true;
     var inside = function (e) { var r = cv.getBoundingClientRect(); return Math.hypot(e.clientX - r.left - globe.CX, e.clientY - r.top - globe.CY) < globe.R; };
