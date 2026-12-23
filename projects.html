@@ -12,8 +12,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&display=swap">
-<link rel="stylesheet" href="shared/next.css?v=4">
-<link rel="stylesheet" href="shared/pages.css">
+<link rel="stylesheet" href="shared/next.css?v=7">
+<link rel="stylesheet" href="shared/pages.css?v=2">
+<link rel="stylesheet" href="shared/work.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -29,72 +30,109 @@
 <main id="main" class="projects">
 <header class="wrap page-head">
   <h1>Projects</h1>
-  <p class="lede">Live platforms, AI tools, data pipelines and working machines. Twelve things I've built, alone or with a team.</p>
+  <p class="lede">Live platforms, AI tools, data pipelines and working machines. Thirteen things I've built, alone or with a team.</p>
 </header>
-<section class="wrap">
+<section id="work" class="wrap">
   <h2>Live on the web</h2>
-  <div class="cards one">
+  <div class="rent">
+    <form onsubmit="return false">
+      <label for="income">If you earn <b id="earns">$2,000</b> a week</label>
+      <input id="income" type="range" min="1000" max="4000" step="50" value="2000">
+      <p><b id="fits">135 of 233</b> Sydney postcodes have a typical two-bedroom rent within 30% of your income.</p>
+      <p class="src">Real figures from the app: NSW rental bonds, 2021 to 2025</p>
+    </form>
+    <canvas data-draw="rent" role="img" aria-label="Map of Greater Sydney drawn as dots, one for each suburb. Yellow dots are places that fit the income on the slider."></canvas>
+  </div>
+  <article class="story">
+    <h3>Sydney RentSmart AI</h3>
+    <dl class="cols">
+      <div><dt>The problem</dt><dd>Finding a place you can afford in Sydney means checking suburb after suburb, one listing at a time.</dd></div>
+      <div><dt>What I built</dt><dd>I built it by myself in 14 days: an app that asks what you earn, then ranks 234 postcodes on a live map. I took it to my neighbours, asked what they wanted to see, and added it, like how close the schools and hospitals are.</dd></div>
+      <div><dt>What came of it</dt><dd>First Prize at the Western Sydney AI Summit 2026, which led to my role at Western Sydney Tech Innovators.</dd></div>
+    </dl>
+    <p class="tech">Next.js, TypeScript, Leaflet, NSW open data</p>
+    <p class="links"><a href="https://sydney-rentsmart-ai.vercel.app">Try it</a><a href="https://github.com/Harsh-D14/Sydney-rentsmart-ai">See the code</a></p>
+  </article>
+  <div class="grid">
     <article>
-      <button class="shot" type="button" data-set="rentsmart-1.jpg" data-alt="Sydney RentSmart AI home page"><img src="shared/img/rentsmart-1.jpg" loading="lazy" alt="Sydney RentSmart AI home page"></button>
-      <h3>Sydney RentSmart AI</h3>
-      <p>First Prize, Western Sydney AI Summit 2026. Tell it what you earn and it shows you where in Sydney you can afford to live. I turned 1.1 million rental bond records into a live map and ranking of 234 postcodes, with rent, dwelling types and travel to work.</p>
-      <p class="tech">Next.js, TypeScript, Leaflet, NSW open data</p>
-      <p class="links"><a href="https://sydney-rentsmart-ai.vercel.app">Try it</a><a href="https://github.com/Harsh-D14/Sydney-rentsmart-ai">See the code</a></p>
+      <button class="shot" type="button" data-set="rentsmart-home.jpg" data-alt="Sydney RentSmart AI"><img src="shared/img/rentsmart-home.jpg" loading="lazy" alt="RentSmart home page with a heat map of Sydney rents"></button>
+      <h3>The whole city at a glance</h3>
+      <p>The home page opens on a heat map of 234 postcodes, coloured by what a place really costs each week, with the train stations marked.</p>
+    </article>
+    <article>
+      <button class="shot" type="button" data-set="rentsmart-app.jpg|rentsmart-suburb-1.jpg|rentsmart-suburb-2.jpg" data-alt="Sydney RentSmart AI"><img style="object-position:left top" src="shared/img/rentsmart-app.jpg" loading="lazy" alt="Results for someone earning $2,000 a week: a ranked list of areas beside a map of rents"></button>
+      <h3>Inside RentSmart</h3>
+      <p>Every area gets a score that weighs rent, travel time, and the hospitals, schools and stations nearby. You can sort by commute or cheapest rent, and filter for what you need close to home.</p>
     </article>
   </div>
   <ul class="more">
-    <li><h3><a href="https://festi2026.wsti.org.au">AI innovation challenge portal</a></h3><p>120+ people used it to take on real city challenges with the City of Parramatta in November 2026. I designed, built and ran the whole platform, from sign-in and teams to the finalists.</p><p class="tech">Next.js, TypeScript, Prisma, PostgreSQL</p></li>
+    <li><h3><a href="https://festi2026.wsti.org.au">AI innovation challenge portal</a></h3><p>120+ people in 21 teams used it to take on real city challenges with the City of Parramatta in November 2026. I designed, built and ran the whole platform, from sign-in and teams to the finalists.</p><p class="tech">Next.js, TypeScript, Prisma, PostgreSQL</p></li>
     <li><h3><a href="https://ai-summit.au">Western Sydney AI Hackathon platform</a></h3><p>The home of a public hackathon, from first idea to grand finale in April 2026. I built it with bolt.new, React and Supabase and ran it for 80+ people, with sign-in, team building and a project exhibit.</p><p class="tech">React, Supabase</p></li>
     <li><h3><a href="https://wsti.org.au">WSTI website</a></h3><p>The public face of Western Sydney Tech Innovators. I develop and maintain it, with automated tests checking the changes.</p><p class="tech">Astro, React, Sanity, Playwright</p></li>
   </ul>
 </section>
 <section class="wrap">
   <h2>AI tools and automation</h2>
+  <div class="grid">
+    <article>
+      <button class="shot mid" type="button" data-set="city-1.jpg|city-2.jpg|city-3.jpg" data-alt="Agent City at night: buses driving between buildings, with the harbour, bridge and Opera House"><img src="shared/img/city-1.jpg" loading="lazy" alt="Agent City at night: buses driving between buildings, with the harbour, bridge and Opera House"></button>
+      <h3>Agent City</h3>
+      <p>When several AI agents work at once, it's hard to see who is doing what. I turned them into a little Sydney: each agent is a bus, each kind of work is a building, and a glance shows what is moving and what needs me. It runs on my own computer and makes no AI calls itself.</p>
+      <p class="tech">Python, HTML canvas</p>
+    </article>
+    <article>
+      <canvas class="pic" data-draw="tracks" role="img" aria-label="A conversation drawn as two separate sound tracks, one for you and one for them."></canvas>
+      <h3>Helm</h3>
+      <p>My own Mac app for recording meetings. It keeps your voice and theirs on separate tracks, so you always know who said what. It survives a crash, and it writes the transcript without sending audio off your computer.</p>
+      <p class="tech">Swift, Core Audio, whisper.cpp</p>
+    </article>
+  </div>
   <ul class="more">
-    <li><h3>Helm</h3><p>My own Mac app for recording meetings. It keeps your voice and theirs on separate tracks, survives a crash, and writes the transcript without sending audio off your computer.</p><p class="tech">Swift, Core Audio, whisper.cpp</p></li>
-    <li><h3>Agent City</h3><p>A live city map of my AI agent sessions, showing what each one is doing. It runs on my own computer and makes no AI calls itself.</p><p class="tech">Python, HTML canvas</p></li>
+    <li><h3>Email assistant that stays at home</h3><p>It drafts replies to common questions with an AI model running on my own computer. What took 5 minutes now takes 30 seconds.</p><p class="tech">n8n, Gemma 4</p></li>
   </ul>
 </section>
 <section class="wrap">
   <h2>Data and health</h2>
-  <div class="cards">
+  <div class="grid">
     <article>
-      <button class="shot phones" type="button" data-set="care-1.jpg|care-2.jpg|care-3.jpg|care-4.jpg|care-5.jpg|care-6.jpg" data-alt="COVID-19 assistance app screen"><img src="shared/img/care-2.jpg" loading="lazy" alt="Welcome screen"><img src="shared/img/care-3.jpg" loading="lazy" alt="Daily check-in: are you feeling good today?"><img src="shared/img/care-4.jpg" loading="lazy" alt="Symptom picker"><span>6 pictures</span></button>
-      <h3>COVID-19 assistance app</h3>
-      <p>Built during the pandemic to help patients find hospital beds and oxygen cylinders, and to guide them through basic care at home, like a health assistant in your pocket. It won my college's app contest, then Johns Hopkins University provided trusted data and sources that made it practical in the real world, and it reached 500+ users. I designed the UI and backend analytics.</p>
-      <p class="tech">Python, Firebase, ETL</p>
-    </article>
-    <article class="fact">
-      <p class="big"><b>95%</b> of the manual work removed</p>
+      <canvas class="pic" data-draw="week" role="img" aria-label="160 dots for a 40-hour week by hand, next to one dot for the 15 minutes my code takes."></canvas>
       <h3>Driver-assistance data pipeline, Continental</h3>
-      <p>Camera, radar and lidar data from vehicle testing, processed automatically. I built the pipelines, scheduling, error handling and monitoring, across 5 million+ records. It finds the right file, format and data method in 15 minutes, a search that took a week by hand.</p>
-      <p class="tech">Python, SQL, ETL</p>
+      <p>Test cars record camera, radar and lidar data, and finding the right file, format and data method took a week by hand. I built the pipelines that do it in 15 minutes, with scheduling, error handling and monitoring. They removed 95% of the manual work across 5 million+ records, and a nine-month project was finished in two.</p>
+      <p class="tech">Python, C++, SQL, ETL</p>
+    </article>
+    <article>
+      <button class="shot phones" type="button" data-set="care-1.jpg|care-2.jpg|care-3.jpg|care-4.jpg|care-5.jpg|care-6.jpg" data-alt="COVID-19 assistance app screen"><img src="shared/img/care-2.jpg" loading="lazy" alt="Welcome screen"><img src="shared/img/care-3.jpg" loading="lazy" alt="Daily check-in: are you feeling good today?"><img src="shared/img/care-4.jpg" loading="lazy" alt="Symptom picker"></button>
+      <h3>COVID-19 assistance app</h3>
+      <p>Built during the pandemic to help patients find hospital beds and oxygen cylinders, and to guide them through basic care at home, like a health assistant in your pocket. It won my college's app contest, then Johns Hopkins University provided trusted data and sources that made it practical in the real world, and it reached 500+ users. We were a student team of four. I designed the wireframes and UI, and worked on the data links and analytics.</p>
+      <p class="tech">Python, Firebase, ETL</p>
     </article>
   </div>
 </section>
 <section class="wrap">
   <h2>Hardware and research</h2>
-  <div class="cards">
+  <div class="grid">
     <article>
-      <button class="shot" type="button" data-set="toy-1.jpg|toy-2.jpg|toy-3.jpg|toy-4.jpg" data-alt="Wooden toy console glowing purple, with a tray of coloured balls"><img src="shared/img/toy-1.jpg" loading="lazy" alt="Wooden toy console glowing purple, with a tray of coloured balls"><span>4 pictures</span></button>
+      <button class="shot" type="button" data-set="toy-0.jpg|toy-1.jpg|toy-2.jpg|toy-3.jpg|toy-4.jpg" data-alt="The winning toy: a wooden console with holes to throw at and a tray of coloured balls"><img src="shared/img/toy-0.jpg" loading="lazy" alt="Wooden toy console glowing purple, with a tray of coloured balls"></button>
       <h3>The toy that won a national contest</h3>
-      <p>I led a team of three to a national win at Toycathon 2021/22, the Government of India's toy-making contest with 7,000+ participants. In 36 hours we built a game for people with motor and joint difficulties: throw ping pong balls at the holes, and sensors score every hit. A web app shows the scores on any device, so players can compete while they train hand-eye coordination.</p>
+      <p>A game for people with motor and joint difficulties: throw ping pong balls at the holes, and sensors score every hit. A web app shows the scores on any device, so players can compete while they train hand-eye coordination. It won Toycathon 2021/22, the Government of India's toy-making contest with 7,000+ participants.</p>
+      <p>I led the team of three. I designed the 3D model, did all the woodwork myself, and tested that it played well before any sensors went in. My team fitted the sensors, and we got the code working together. During the 36 hours I also presented it to people of all ages, and made sure everyone understood the problem we were solving.</p>
       <p class="tech">Arduino, sensors, Firebase</p>
     </article>
     <article>
-      <button class="shot" type="button" data-set="drone-robot.jpg|drone-2.jpg" data-alt="Boxy white delivery robot on four wheels, sitting on a desk"><img src="shared/img/drone-robot.jpg" loading="lazy" alt="Boxy white delivery robot on four wheels, sitting on a desk"><span>2 pictures</span></button>
-      <h3>A delivery robot that finds its own way</h3>
-      <p>It follows satellite navigation from point to point and spots obstacles in real time through its camera. A university project, all running on a Raspberry Pi.</p>
-      <p class="tech">Raspberry Pi, Python, OpenCV, NavIC</p>
-    </article>
-    <article>
-      <button class="shot" type="button" data-set="lift-2.jpg|lift-3.jpg" data-alt="Program reading a hand gesture and showing the lift floor number"><img src="shared/img/lift-2.jpg" loading="lazy" alt="Program reading a hand gesture and showing the lift floor number"><span>2 pictures</span></button>
+      <button class="shot" type="button" data-set="lift-paper.jpg|lift-1.jpg|lift-2.jpg|lift-3.jpg" data-alt="The touch-free lift: the published paper, and the program reading hand gestures"><img src="shared/img/lift-paper.jpg" loading="lazy" alt="First page of the published paper, Contactless Elevator Panel Using IoT and Deep Learning"></button>
       <h3>Touch-free lift panel</h3>
-      <p>Choose your floor with a hand gesture. I built the live working prototype and published the research with my faculty mentor in 2021.</p>
+      <p>Choose your floor with a hand gesture. I built the live working prototype and published the research with my team and faculty mentor in 2021.</p>
       <p class="tech">Python, OpenCV, Arduino, Raspberry Pi</p>
     </article>
     <article>
-      <button class="shot" type="button" data-set="nas-3.jpg|nas-1.jpg|nas-2.jpg" data-alt="Raspberry Pi in a black heatsink case with a USB drive"><img src="shared/img/nas-3.jpg" loading="lazy" alt="Raspberry Pi in a black heatsink case with a USB drive"><span>3 pictures</span></button>
+      <button class="shot mid" type="button" data-set="drone-robot.jpg|drone-2.jpg" data-alt="The delivery robot: a white body on four wheels, with a screen on top"><img src="shared/img/drone-robot.jpg" loading="lazy" alt="The delivery robot: a white body on four wheels, with a screen on top"></button>
+      <h3>A delivery robot that finds its own way</h3>
+      <p>It follows satellite navigation from point to point, keeps to its lane, and spots obstacles in real time through its camera, all on a Raspberry Pi the size of a bank card.</p>
+      <p>I built the entire thing from scratch: the hardware, wiring, circuit board, sensors, battery and electric drive, and the software for navigation, lane following and computer vision.</p>
+      <p class="tech">Raspberry Pi, Python, OpenCV, NavIC</p>
+    </article>
+    <article>
+      <button class="shot" type="button" data-set="nas-0.jpg|nas-3.jpg|nas-1.jpg|nas-2.jpg" data-alt="Raspberry Pi in a black heatsink case with a USB drive"><img src="shared/img/nas-0.jpg" loading="lazy" alt="Raspberry Pi in a black heatsink case with a USB drive"></button>
       <h3>My own private cloud</h3>
       <p>A storage and media server that runs at home on a Raspberry Pi 4, so my files stay mine.</p>
       <p class="tech">Linux, Samba, Jellyfin</p>
@@ -114,15 +152,7 @@
   <img alt="">
   <p><button type="button" data-go="-1">Previous</button><span></span><button type="button" data-go="1">Next</button><button type="button" data-go="0">Close</button></p>
 </dialog>
-<script>
-(function () {
-  var d = document.getElementById('view'), im = d.querySelector('img'), n = d.querySelector('span'), go = d.querySelectorAll('[data-go]'), set = [], alt = '', i = 0;
-  function show(k) { i = (k + set.length) % set.length; im.src = 'shared/img/' + set[i]; im.alt = alt; n.textContent = set.length > 1 ? (i + 1) + ' of ' + set.length : ''; go[0].hidden = go[1].hidden = set.length < 2; }
-  document.querySelectorAll('.shot').forEach(function (b) { b.onclick = function () { set = b.dataset.set.split('|'); alt = b.dataset.alt; show(0); d.showModal(); }; });
-  go.forEach(function (b) { b.onclick = function () { var k = +b.dataset.go; if (k) show(i + k); else d.close(); }; });
-  d.onclick = function (e) { if (e.target === d) d.close(); };
-  d.onkeydown = function (e) { if (set.length > 1 && e.key === 'ArrowLeft') show(i - 1); if (set.length > 1 && e.key === 'ArrowRight') show(i + 1); };
-})();
-</script>
+<script src="shared/rent-dots.js"></script>
+<script src="shared/pictures.js"></script>
 </body>
 </html>

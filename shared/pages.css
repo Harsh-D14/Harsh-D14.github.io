@@ -19,30 +19,10 @@ button.btn { font: 600 16px/1.55 inherit; font-family: inherit; border: 0; backg
 .projects section { padding-top: clamp(40px, 5vw, 64px); }
 .projects section:last-of-type { padding-bottom: clamp(64px, 9vw, 120px); }
 .projects section > h2 { margin-bottom: 28px; }
-.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 48px clamp(20px, 4vw, 48px); margin-bottom: 44px; }
-.cards.one { grid-template-columns: 1fr; }
-.cards p { margin-top: 8px; max-width: 58ch; }
-.shot { position: relative; display: block; width: 100%; height: clamp(220px, 27vw, 340px); padding: 0; border: 0; border-radius: 6px; overflow: hidden; background: #d5dee6; cursor: zoom-in; margin-bottom: 18px; }
-.one .shot { height: auto; aspect-ratio: 32 / 9; }
-.shot img { height: 100%; object-fit: cover; object-position: top; }
-.shot > span { position: absolute; right: 10px; bottom: 10px; background: #14202bd9; color: #fff; font: 600 14px/1 "Schibsted Grotesk", system-ui, sans-serif; padding: 7px 10px; border-radius: 5px; }
-.phones { display: flex; justify-content: center; gap: 5%; background: #3f3fa6; padding: 26px 8% 0; }
-.phones img { width: 26%; height: auto; align-self: flex-start; border-radius: 10px 10px 0 0; box-shadow: 0 0 0 2px #ffffff40; }
 @media (min-width: 761px) { .projects .more { grid-template-columns: repeat(3, 1fr); margin-bottom: 0; } }
-.tech { color: var(--soft); font-size: 15px; }
-.cards .links { margin-top: 12px; }
-.fact .big { display: flex; flex-direction: column; justify-content: center; height: clamp(220px, 27vw, 340px); max-width: none; margin: 0 0 18px; padding: 0 clamp(20px, 3vw, 40px); border-radius: 6px; background: var(--ink); color: #fff; font-size: 21px; }
-.fact .big b { font-size: clamp(72px, 10vw, 132px); line-height: 1; letter-spacing: -.04em; color: #ff7a4a; }
-dialog { border: 0; padding: 0; border-radius: 8px; background: var(--ink); color: #fff; max-width: min(94vw, 1200px); }
-dialog::backdrop { background: #04060bd9; }
-dialog img { width: auto; max-width: 100%; max-height: 78vh; margin: 0 auto; }
-dialog p { display: flex; align-items: center; justify-content: center; gap: 14px; padding: 12px; }
-dialog button { font: inherit; font-weight: 600; color: inherit; background: none; border: 0; box-shadow: inset 0 0 0 1px #ffffff66; border-radius: 6px; padding: 8px 14px; cursor: pointer; }
-dialog [hidden] { display: none; }
 
 @media (max-width: 760px) {
-  .cards, .skills dl { grid-template-columns: 1fr; }
-  .one .shot { aspect-ratio: 16 / 9; }
+  .skills dl { grid-template-columns: 1fr; }
 }
 @media print {
   @page { size: A4; margin: 14mm; }

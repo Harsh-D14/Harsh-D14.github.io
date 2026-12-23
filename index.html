@@ -20,10 +20,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&display=swap">
-<link rel="stylesheet" href="shared/next.css?v=6">
+<link rel="stylesheet" href="shared/next.css?v=7">
+<link rel="stylesheet" href="shared/work.css">
 </head>
 <body>
-<a class="skip" href="#work">Skip to my work</a>
+<a class="skip" href="#time">Skip to my work</a>
 
 <header class="hero" id="top">
   <canvas id="dots" role="img" aria-label="Scattered dots spell Harsh, then an eagle with the Eye of Horus, then a turning Earth with Muscat, Salem and Bengaluru in orange and Sydney in yellow."></canvas>
@@ -31,6 +32,7 @@
     <a class="name" href="#top"><img src="shared/img/eagle.svg" width="50" height="50" alt="">Harshvardan S M</a>
     <ul>
       <li><a href="#work">Work</a></li>
+      <li><a href="#recognition">Awards</a></li>
       <li><a href="#earth">Earth</a></li>
       <li><a href="#experience">Experience</a></li>
       <li><a href="#contact">Contact</a></li>
@@ -40,50 +42,118 @@
     <div>
       <p class="who">AI Engineer in Sydney. I build AI agents and secure automation, and teach people to use them</p>
       <h1>I turn hours of messy manual work into minutes with AI and automation.</h1>
-      <p class="actions"><a class="btn solid" href="#work">See my work</a><a class="btn" href="resume/index.html">Read my resume</a></p>
+      <p class="actions"><a class="btn solid" href="#time">See my work</a><a class="btn" href="resume/index.html">Read my resume</a></p>
     </div>
     <ul class="proof">
       <li><b>95%</b> of manual sensor data work automated at Continental</li>
       <li><b>1.1 million</b> rental records turned into an award-winning app for Sydney renters</li>
-      <li><b>30+</b> reusable AI skills built for documents, slides and email</li>
+      <li><b>3 wins</b>, one of them national, from 7,000+ participants</li>
     </ul>
   </div>
 </header>
 
 <main>
+<section id="time" class="wrap">
+  <h2>Time I've given back</h2>
+  <ol class="time">
+    <li><p class="was">1 week</p><p class="now">15 minutes</p><h3>Car sensor data, Continental</h3><p>Finding the right file, format and data method took a week by hand. I automated it, removed 95% of the manual work across 5 million+ records, finished a nine-month project in two, and presented the findings to BMW partners.</p></li>
+    <li><p class="was">8 hours</p><p class="now">Under 30 minutes</p><h3>A manual job at a small business</h3><p>I sat down with three small businesses, found what was eating their time, and built them dashboards and pipelines that run from start to finish. For one of them, a full working day became less than half an hour.</p></li>
+    <li><p class="was">5 minutes</p><p class="now">30 seconds</p><h3>Answering common emails</h3><p>I built an assistant that drafts the reply for you, using an AI model that runs on my own computer.</p></li>
+  </ol>
+</section>
+
 <section id="work" class="wrap">
   <h2>Things I've built</h2>
-  <article class="lead">
-    <a href="https://sydney-rentsmart-ai.vercel.app"><img src="shared/img/rentsmart-1.jpg" width="1280" height="360" alt="Sydney RentSmart AI home page"></a>
-    <div>
-      <h3>Sydney RentSmart AI</h3>
-      <p>First Prize, Western Sydney AI Summit 2026. Tell it what you earn and it shows you where in Sydney you can afford to live. I turned 1.1 million rental bond records into a live map and ranking of 234 postcodes, with rent, dwelling types and travel to work.</p>
-      <p class="links"><a href="https://sydney-rentsmart-ai.vercel.app">Try it</a><a href="https://github.com/Harsh-D14/Sydney-rentsmart-ai">See the code</a></p>
-    </div>
+  <div class="rent">
+    <form onsubmit="return false">
+      <label for="income">If you earn <b id="earns">$2,000</b> a week</label>
+      <input id="income" type="range" min="1000" max="4000" step="50" value="2000">
+      <p><b id="fits">135 of 233</b> Sydney postcodes have a typical two-bedroom rent within 30% of your income.</p>
+      <p class="src">Real figures from the app: NSW rental bonds, 2021 to 2025</p>
+    </form>
+    <canvas data-draw="rent" role="img" aria-label="Map of Greater Sydney drawn as dots, one for each suburb. Yellow dots are places that fit the income on the slider."></canvas>
+  </div>
+  <article class="story">
+    <h3>Sydney RentSmart AI</h3>
+    <dl class="cols">
+      <div><dt>The problem</dt><dd>Finding a place you can afford in Sydney means checking suburb after suburb, one listing at a time.</dd></div>
+      <div><dt>What I built</dt><dd>I built it by myself in 14 days: an app that asks what you earn, then ranks 234 postcodes on a live map. I took it to my neighbours, asked what they wanted to see, and added it, like how close the schools and hospitals are.</dd></div>
+      <div><dt>What came of it</dt><dd>First Prize at the Western Sydney AI Summit 2026, which led to my role at Western Sydney Tech Innovators.</dd></div>
+    </dl>
+    <p class="links"><a href="https://sydney-rentsmart-ai.vercel.app">Try it</a><a href="https://github.com/Harsh-D14/Sydney-rentsmart-ai">See the code</a></p>
   </article>
-  <div class="pair">
+  <div class="grid">
     <article>
-      <div class="phones"><img src="shared/img/care-2.jpg" loading="lazy" alt="Health app welcome screen"><img src="shared/img/care-3.jpg" loading="lazy" alt="Daily check-in: are you feeling good today?"><img src="shared/img/care-4.jpg" loading="lazy" alt="Symptom picker"></div>
-      <h3>COVID-19 assistance app</h3>
-      <p>Built during the pandemic to help patients find hospital beds and oxygen cylinders, and to guide them through basic care at home, like a health assistant in your pocket. It won my college's app contest, then Johns Hopkins University provided trusted data and sources that made it practical in the real world, and it reached 500+ users. I designed the UI and backend analytics.</p>
+      <button class="shot mid" type="button" data-set="drone-robot.jpg|drone-2.jpg" data-alt="The delivery robot: a white body on four wheels, with a screen on top"><img src="shared/img/drone-robot.jpg" loading="lazy" alt="The delivery robot: a white body on four wheels, with a screen on top"></button>
+      <h3>A delivery robot that finds its own way</h3>
+      <p>It follows satellite navigation from point to point, keeps to its lane, and spots obstacles in real time through its camera, all on a Raspberry Pi the size of a bank card.</p>
+      <p>I built the entire thing from scratch: the hardware, wiring, circuit board, sensors, battery and electric drive, and the software for navigation, lane following and computer vision.</p>
     </article>
     <article>
-      <img src="shared/img/toy-1.jpg" loading="lazy" alt="Wooden toy console glowing purple, with a tray of coloured balls">
-      <h3>The toy that won a national contest</h3>
-      <p>I led a team of three to a national win at Toycathon 2021/22, the Government of India's toy-making contest with 7,000+ participants. In 36 hours we built a game for people with motor and joint difficulties: throw ping pong balls at the holes, and sensors score every hit. A web app shows the scores on any device, so players can compete while they train hand-eye coordination.</p>
+      <button class="shot mid" type="button" data-set="city-1.jpg|city-2.jpg|city-3.jpg" data-alt="Agent City at night: buses driving between buildings, with the harbour, bridge and Opera House"><img src="shared/img/city-1.jpg" loading="lazy" alt="Agent City at night: buses driving between buildings, with the harbour, bridge and Opera House"></button>
+      <h3>Agent City</h3>
+      <p>When several AI agents work at once, it's hard to see who is doing what. I turned them into a little Sydney: each agent is a bus, each kind of work is a building, and a glance shows what is moving and what needs me. It runs on my own computer and makes no AI calls itself.</p>
+    </article>
+    
+    <article>
+      <canvas class="pic" data-draw="tracks" role="img" aria-label="A conversation drawn as two separate sound tracks, one for you and one for them."></canvas>
+      <h3>Helm</h3>
+      <p>My own Mac app for recording meetings. It keeps your voice and theirs on separate tracks, so you always know who said what. It survives a crash, and it writes the transcript without sending audio off your computer.</p>
+    </article>
+    <article>
+      <button class="shot" type="button" data-set="nas-0.jpg|nas-3.jpg|nas-1.jpg|nas-2.jpg" data-alt="Raspberry Pi in a black heatsink case with a USB drive"><img src="shared/img/nas-0.jpg" loading="lazy" alt="Raspberry Pi in a black heatsink case with a USB drive"></button>
+      <h3>My own private cloud</h3>
+      <p>A storage and media server that runs at home on a Raspberry Pi 4, so my files stay mine.</p>
+      <p class="links"><a href="https://www.linkedin.com/pulse/my-journey-building-diy-nas-server-raspberry-pi-4-privacy-s-m-rqlnf/">Read how I built it</a></p>
     </article>
   </div>
   <ul class="more">
-    <li><h3>Driver-assistance data pipeline, Continental</h3><p>Camera, radar and lidar data from vehicle testing, processed automatically. I built the pipelines, scheduling and monitoring that removed 95% of the manual work. It finds the right file, format and data method in 15 minutes, a search that took a week by hand.</p></li>
-    <li><h3><a href="https://festi2026.wsti.org.au">AI innovation challenge portal</a></h3><p>120+ people used it to take on real city challenges with the City of Parramatta in November 2026. I designed, built and ran the whole platform, from sign-in and teams to the finalists.</p></li>
+    <li><h3><a href="https://festi2026.wsti.org.au">AI innovation challenge portal</a></h3><p>120+ people in 21 teams used it to take on real city challenges with the City of Parramatta in November 2026. I designed, built and ran the whole platform, from sign-in and teams to the finalists.</p></li>
     <li><h3><a href="https://ai-summit.au">Western Sydney AI Hackathon platform</a></h3><p>The home of a public hackathon, from first idea to grand finale in April 2026. I built it with bolt.new, React and Supabase and ran it for 80+ people, with sign-in, team building and a project exhibit.</p></li>
-    <li><h3>Helm</h3><p>My own Mac app for recording meetings. It keeps your voice and theirs on separate tracks, survives a crash, and writes the transcript without sending audio off your computer.</p></li>
-    <li><h3>Agent City</h3><p>A live city map of my AI agent sessions, showing what each one is doing. It runs on my own computer and makes no AI calls itself.</p></li>
-    <li><h3>A delivery robot that finds its own way</h3><p>It follows satellite navigation from point to point and spots obstacles in real time through its camera. All of it runs on a Raspberry Pi.</p></li>
-    <li><h3>Touch-free lift panel</h3><p>Choose your floor with a hand gesture, read by computer vision. I built the live working prototype and published the research with my faculty mentor in 2021.</p></li>
     <li><h3><a href="https://wsti.org.au">WSTI website</a></h3><p>The public face of Western Sydney Tech Innovators. I develop and maintain it, with automated tests checking the changes.</p></li>
   </ul>
   <p><a class="btn" href="projects.html">All projects</a></p>
+</section>
+
+<section id="recognition" class="wrap">
+  <h2>Recognition</h2>
+  <p class="lede">Three wins, one of them national, and a published paper.</p>
+  <article class="win">
+    <button class="shot" type="button" data-set="toy-0.jpg|toy-1.jpg|toy-2.jpg|toy-3.jpg|toy-4.jpg" data-alt="The winning toy: a wooden console with holes to throw at and a tray of coloured balls"><img src="shared/img/toy-0.jpg" loading="lazy" alt="Wooden toy console glowing purple, with a tray of coloured balls"></button>
+    <div>
+      <h3>National Winner, Toycathon 2021/22</h3>
+      <p class="org">Run by the Government of India</p>
+      <p>A game that helps people with motor and joint difficulties train while they play. Throw ping pong balls at the holes, and sensors score every hit. A web app shows the scores on any device, so players can compete with each other.</p>
+      <dl><dt>Up against</dt><dd>7,000+ participants</dd><dt>Built in</dt><dd>36 hours</dd><dt>My part</dt><dd>Led the team of three. I designed the 3D model, did all the woodwork myself, and tested that it played well before any sensors went in. My team fitted the sensors, and we got the code working together</dd><dt>The pitch</dt><dd>I presented it to people of all ages during the 36 hours, and made sure everyone understood the problem we were solving</dd></dl>
+    </div>
+  </article>
+  <article class="win">
+    <button class="shot" type="button" data-set="rentsmart-app.jpg|rentsmart-home.jpg|rentsmart-suburb-1.jpg|rentsmart-suburb-2.jpg" data-alt="Sydney RentSmart AI"><img style="object-position:left top" src="shared/img/rentsmart-app.jpg" loading="lazy" alt="Results for someone earning $2,000 a week: a ranked list of areas beside a map of rents"></button>
+    <div>
+      <h3>First Prize, Western Sydney AI Summit 2026</h3>
+      <p class="org">March 2026, for Sydney RentSmart AI</p>
+      <p>Won two months after I moved to Sydney. Tell the app what you earn, and it shows you where in the city you can afford to live, and how close the schools, hospitals and stations are.</p>
+      <dl><dt>Built in</dt><dd>14 days, on 1.1 million real rental bond records</dd><dt>My part</dt><dd>All of it: the research, the design and the code. I visited my neighbours, had them try it, and added what they asked for</dd><dt>What followed</dt><dd>A job at Western Sydney Tech Innovators, then a promotion within three months</dd></dl>
+    </div>
+  </article>
+  <article class="win">
+    <button class="shot phones" type="button" data-set="care-1.jpg|care-2.jpg|care-3.jpg|care-4.jpg|care-5.jpg|care-6.jpg" data-alt="COVID-19 assistance app screen"><img src="shared/img/care-2.jpg" loading="lazy" alt="Welcome screen"><img src="shared/img/care-3.jpg" loading="lazy" alt="Daily check-in: are you feeling good today?"><img src="shared/img/care-4.jpg" loading="lazy" alt="Symptom picker"></button>
+    <div>
+      <h3>Winner, college app development contest</h3>
+      <p class="org">COVID-19 assistance app, with data from Johns Hopkins University</p>
+      <p>Built during the pandemic to help patients find hospital beds and oxygen cylinders, and to guide them through basic care at home. Johns Hopkins University then provided the trusted data and sources that made it practical in the real world.</p>
+      <dl><dt>My part</dt><dd>One of a student team of four. I designed the wireframes and UI, and worked on the data links and analytics</dd><dt>Reached</dt><dd>500+ users</dd></dl>
+    </div>
+  </article>
+  <article class="win">
+    <button class="shot" type="button" data-set="lift-paper.jpg|lift-1.jpg|lift-2.jpg|lift-3.jpg" data-alt="The touch-free lift: the published paper, and the program reading hand gestures"><img src="shared/img/lift-paper.jpg" loading="lazy" alt="First page of the published paper, Contactless Elevator Panel Using IoT and Deep Learning"></button>
+    <div>
+      <h3>Published research, 2021</h3>
+      <p class="org">Contactless Elevator Panel Using IoT and Deep Learning</p>
+      <p>A lift you never have to touch. Hold up your fingers, the camera reads the gesture, and the lift goes to that floor.</p>
+      <dl><dt>My part</dt><dd>Built the live working prototype, and published the research with my team and faculty mentor</dd><dt>Published in</dt><dd>Artificial Intelligence and Quantum Computing, December 2021</dd></dl>
+    </div>
+  </article>
 </section>
 
 <section id="earth" aria-labelledby="earth-h">
@@ -109,15 +179,12 @@
       <ul>
         <li>Build agentic harnesses that automate documents, slides and email, with Claude Code skills, subagents, hooks and MCP connectors</li>
         <li>Built 30+ reusable AI skills for documents, slides and email. A person approves every email, and a do-not-email list is checked before it sends</li>
-        <li>Built an email assistant with n8n and a local Gemma 4 model that drafts replies to common questions. Giving it saved templates to work from cut processing from 5 minutes to 30 seconds</li>
         <li>Built and ran the platform for a public AI challenge with 120+ participants, using Next.js, TypeScript and PostgreSQL</li>
         <li>Built with bolt.new, then ran, the platform for a public AI hackathon with 80+ people, using React and Supabase</li>
         <li>Built a member directory web app with optional two-factor sign-in, 47 end-to-end tests and written security notes</li>
         <li>Audited how three small businesses work, then built them dashboards and end-to-end pipelines. One 8-hour job now takes under 30 minutes</li>
         <li>Built the live audience question app for a public AI festival</li>
         <li>Develop and maintain the public website, with automated tests</li>
-        <li>Mentor the five engineers of the Young AI Engineers Club, who build practical solutions under my guidance</li>
-        <li>Teach AI to the public, from youth programs to scam safety for seniors</li>
       </ul>
     </div>
   </article>
@@ -140,7 +207,7 @@
         <li>Delivered this nine-month project in two months, covering 5 million+ sensor records</li>
         <li>Helped update advanced C++ programs that process the sensors' machine-level data</li>
         <li>Presented the technical findings to BMW partners</li>
-        <li>Extended from nine months to twelve, with a performance bonus</li>
+        <li>Extended from nine months to twelve</li>
       </ul>
     </div>
   </article>
@@ -148,23 +215,14 @@
 
 <section id="study" class="wrap two">
   <div>
-    <h2>Recognition</h2>
-    <h3>First Prize, Western Sydney AI Summit 2026</h3>
-    <p>Won with Sydney RentSmart AI in March 2026. It led to my role at Western Sydney Tech Innovators</p>
-    <h3>National Winner, Toycathon 2021/22</h3>
-    <p>Government of India. Team leader, 7,000+ participants</p>
-    <h3>Winner, college app development contest</h3>
-    <p>A COVID-19 app that helped patients find hospital beds, oxygen and basic care. It used data and sources from Johns Hopkins University and reached 500+ users</p>
-    <h3>Published research</h3>
-    <p>Touch-free lift panel: built the working prototype and published with my faculty mentor in Artificial Intelligence and Quantum Computing, December 2021</p>
-  </div>
-  <div>
     <h2>What I studied</h2>
     <h3>Master of Technology, Data Science</h3>
-    <p>Jain University, Bengaluru, 2022 to 2024. Grade 9.33/10</p>
+    <p>Jain University, Bengaluru, 2022 to 2024</p>
     <h3>Bachelor of Engineering, Computer Science and Engineering</h3>
-    <p>Sona College of Technology, Salem, Tamil Nadu, 2018 to 2022. Grade 8.82/10</p>
-    <h2 class="next">What I work with</h2>
+    <p>Sona College of Technology, Salem, Tamil Nadu, 2018 to 2022</p>
+  </div>
+  <div>
+    <h2>What I work with</h2>
     <dl>
       <dt>AI</dt><dd>Agentic harnesses, Claude, Gemini, Google Antigravity, OpenAI Codex, DeepSeek, Hermes Agent, MCP, n8n, Ollama</dd>
       <dt>Web</dt><dd>TypeScript, React, Next.js, Astro, PostgreSQL</dd>
@@ -183,6 +241,12 @@
     <p class="links"><a href="https://linkedin.com/in/harshvardan">LinkedIn</a><a href="https://github.com/Harsh-D14">GitHub</a><a href="resume/index.html">Resume</a><a href="world/index.html">Globe</a></p>
   </div>
 </footer>
+<dialog id="view" aria-label="Project pictures">
+  <img alt="">
+  <p><button type="button" data-go="-1">Previous</button><span></span><button type="button" data-go="1">Next</button><button type="button" data-go="0">Close</button></p>
+</dialog>
+<script src="shared/rent-dots.js"></script>
+<script src="shared/pictures.js"></script>
 <script src="shared/globe.js"></script>
 <script src="shared/land-dots.js"></script>
 <script src="shared/eagle.js?v=2"></script>
