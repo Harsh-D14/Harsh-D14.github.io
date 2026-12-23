@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&display=swap">
 <link rel="stylesheet" href="shared/next.css?v=7">
-<link rel="stylesheet" href="shared/work.css">
+<link rel="stylesheet" href="shared/work.css?v=2">
 </head>
 <body>
 <a class="skip" href="#time">Skip to my work</a>
@@ -46,7 +46,7 @@
     </div>
     <ul class="proof">
       <li><b>95%</b> of manual sensor data work automated at Continental</li>
-      <li><b>1.1 million</b> rental records turned into an award-winning app for Sydney renters</li>
+      <li><b>1.3 million</b> rental records turned into an award-winning app for Sydney renters</li>
       <li><b>3 wins</b>, one of them national, from 7,000+ participants</li>
     </ul>
   </div>
@@ -68,8 +68,8 @@
     <form onsubmit="return false">
       <label for="income">If you earn <b id="earns">$2,000</b> a week</label>
       <input id="income" type="range" min="1000" max="4000" step="50" value="2000">
-      <p><b id="fits">135 of 233</b> Sydney postcodes have a typical two-bedroom rent within 30% of your income.</p>
-      <p class="src">Real figures from the app: NSW rental bonds, 2021 to 2025</p>
+      <p><b id="fits">70 of 233</b> Sydney postcodes have a typical two-bedroom rent within 30% of your income.</p>
+      <p class="src">Real figures from the app: NSW rental bonds, up to November 2026</p>
     </form>
     <canvas data-draw="rent" role="img" aria-label="Map of Greater Sydney drawn as dots, one for each suburb. Yellow dots are places that fit the income on the slider."></canvas>
   </div>
@@ -78,7 +78,7 @@
     <dl class="cols">
       <div><dt>The problem</dt><dd>Finding a place you can afford in Sydney means checking suburb after suburb, one listing at a time.</dd></div>
       <div><dt>What I built</dt><dd>I built it by myself in 14 days: an app that asks what you earn, then ranks 234 postcodes on a live map. I took it to my neighbours, asked what they wanted to see, and added it, like how close the schools and hospitals are.</dd></div>
-      <div><dt>What came of it</dt><dd>First Prize at the Western Sydney AI Summit 2026, which led to my role at Western Sydney Tech Innovators.</dd></div>
+      <div><dt>What came of it</dt><dd>First Prize at the Western Sydney AI Summit 2026, which led to my role at Western Sydney Tech Innovators. It now runs on 1.3 million rental records, with 2026 rents.</dd></div>
     </dl>
     <p class="links"><a href="https://sydney-rentsmart-ai.vercel.app">Try it</a><a href="https://github.com/Harsh-D14/Sydney-rentsmart-ai">See the code</a></p>
   </article>
@@ -128,12 +128,12 @@
     </div>
   </article>
   <article class="win">
-    <button class="shot" type="button" data-set="rentsmart-app.jpg|rentsmart-home.jpg|rentsmart-suburb-1.jpg|rentsmart-suburb-2.jpg" data-alt="Sydney RentSmart AI"><img style="object-position:left top" src="shared/img/rentsmart-app.jpg" loading="lazy" alt="Results for someone earning $2,000 a week: a ranked list of areas beside a map of rents"></button>
+    <button class="shot" type="button" data-set="rentsmart-app.jpg|rentsmart-home.jpg|rentsmart-light.jpg|rentsmart-suburb-1.jpg|rentsmart-suburb-2.jpg" data-alt="Sydney RentSmart AI"><img style="object-position:left top" src="shared/img/rentsmart-app.jpg" loading="lazy" alt="Results for someone earning $2,000 a week: a ranked list of areas beside a map of rents"></button>
     <div>
       <h3>First Prize, Western Sydney AI Summit 2026</h3>
       <p class="org">March 2026, for Sydney RentSmart AI</p>
       <p>Won two months after I moved to Sydney. Tell the app what you earn, and it shows you where in the city you can afford to live, and how close the schools, hospitals and stations are.</p>
-      <dl><dt>Built in</dt><dd>14 days, on 1.1 million real rental bond records</dd><dt>My part</dt><dd>All of it: the research, the design and the code. I visited my neighbours, had them try it, and added what they asked for</dd><dt>What followed</dt><dd>A job at Western Sydney Tech Innovators, then a promotion within three months</dd></dl>
+      <dl><dt>Built in</dt><dd>14 days</dd><dt>My part</dt><dd>All of it: the research, the design and the code. I visited my neighbours, had them try it, and added what they asked for</dd><dt>What followed</dt><dd>A job at Western Sydney Tech Innovators, then a promotion within three months</dd><dt>Since then</dt><dd>A full redesign, 2026 rents and 1.3 million rental records</dd></dl>
     </div>
   </article>
   <article class="win">
@@ -245,7 +245,7 @@
   <img alt="">
   <p><button type="button" data-go="-1">Previous</button><span></span><button type="button" data-go="1">Next</button><button type="button" data-go="0">Close</button></p>
 </dialog>
-<script src="shared/rent-dots.js"></script>
+<script src="shared/rent-dots.js?v=2"></script>
 <script src="shared/pictures.js"></script>
 <script src="shared/globe.js"></script>
 <script src="shared/land-dots.js"></script>
