@@ -28,7 +28,8 @@ nav { position: relative; display: flex; justify-content: space-between; align-i
 nav ul { display: flex; gap: clamp(14px, 2.4vw, 30px); }
 nav a { text-decoration: none; padding: 6px 0; }
 nav a:hover { text-decoration: underline; }
-nav .name { font-weight: 700; white-space: nowrap; }
+nav .name { display: flex; align-items: center; gap: 10px; font-weight: 700; white-space: nowrap; }
+nav .name img { width: 50px; height: 50px; }
 .intro { position: relative; display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 32px clamp(24px, 6vw, 96px); align-items: end; padding: 0 clamp(20px, 5vw, 64px) clamp(28px, 5vw, 56px); }
 .who { color: var(--soft); margin-bottom: 10px; }
 h1 { font-size: clamp(30px, 4.1vw, 54px); line-height: 1.06; font-weight: 700; }
@@ -59,6 +60,10 @@ h1 { font-size: clamp(30px, 4.1vw, 54px); line-height: 1.06; font-weight: 700; }
 #pins { position: absolute; inset: 0; pointer-events: none; }
 .pin { position: absolute; left: 0; top: 0; }
 .pin::before { content: ""; position: absolute; left: -5px; top: -5px; width: 10px; height: 10px; border-radius: 50%; background: #ff7a4a; box-shadow: 0 0 0 3px #04060bcc, 0 0 14px #ff7a4a; }
+.pin.home::before { background: #ffbd3d; box-shadow: 0 0 0 3px #04060bcc, 0 0 16px #ffbd3d; }
+.pin.home::after { content: ""; position: absolute; left: -5px; top: -5px; width: 10px; height: 10px; border-radius: 50%; background: #ffbd3d; opacity: 0; animation: beat 2.4s ease-out infinite; }
+@keyframes beat { from { transform: scale(1); opacity: .7; } to { transform: scale(3.6); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .pin.home::after { animation: none; } }
 .pin span { position: absolute; left: 13px; top: -13px; white-space: nowrap; font-size: 15px; font-weight: 600; background: #04060bbf; padding: 1px 8px; border-radius: 5px; }
 .pin.below span { top: 9px; }
 .earth-copy { position: absolute; left: clamp(20px, 5vw, 64px); top: 50%; transform: translateY(-50%); width: min(400px, 36vw); pointer-events: none; }
