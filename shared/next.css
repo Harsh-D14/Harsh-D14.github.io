@@ -92,7 +92,11 @@ h1 { font-size: clamp(30px, 4.1vw, 54px); line-height: 1.06; font-weight: 700; }
 .two h2.next { margin-top: 48px; }
 dt { font-weight: 700; }
 dd { margin-bottom: 14px; }
+.with-eagle { position: relative; overflow: hidden; }
 footer { background: var(--ink); color: #eef3f7; padding: clamp(56px, 8vw, 104px) 0; }
+.with-eagle .wrap { position: relative; }
+.with-eagle .wrap > * { max-width: 56%; }
+#eagle { position: absolute; right: 0; bottom: 0; height: 100%; aspect-ratio: 1.15; }
 footer .mail { font-size: clamp(22px, 3.4vw, 36px); font-weight: 600; margin: 20px 0 28px; overflow-wrap: anywhere; }
 footer :focus-visible { outline-color: #ff9a75; }
 
@@ -105,6 +109,11 @@ footer :focus-visible { outline-color: #ff9a75; }
   .hero { min-height: max(100svh, 780px); }
   .lead img { aspect-ratio: 16 / 9; }
   #earth { height: auto; min-height: 0; }
+  #eagle { position: static; display: block; width: 100%; height: auto; margin-top: -40px; }
+  .with-eagle { display: flex; flex-direction: column-reverse; padding-bottom: 0; }
+  .with-eagle .wrap { width: 100%; }
+  .with-eagle .wrap > * { max-width: none; }
+  #eagle { margin: 24px 0 0; order: -1; }
   .earth-copy { position: relative; left: 0; top: 0; transform: none; width: auto; padding: 400px 20px 56px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

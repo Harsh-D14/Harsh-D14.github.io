@@ -15,7 +15,7 @@ const edge=[...outline(4)].filter(p=>p[0]>232&&p[1]<460);
 const lit=(X,Y,d)=>edge.some(p=>Math.hypot(p[0]-X,p[1]-Y)<Math.min(d,(p[0]-232)*.09));
 const turn=(x,X,Y,a)=>{x.translate(X,Y);x.rotate(a);x.translate(-X,-Y);x.fill(BIRD)};
 const part=(x,l,w,f)=>{x.save();x.beginPath();x.rect(l,90,w,440);x.clip();f();x.restore()};
-const solid=(x,body)=>{x.fillStyle=SKY;x.fill(BIRD);x.save();x.clip(BIRD);x.fillStyle=body;
+let LIGHT=SKY;const solid=(x,body)=>{x.fillStyle=LIGHT;x.fill(BIRD);x.save();x.clip(BIRD);x.fillStyle=body;
  x.fillRect(156,90,76,440);part(x,230,300,()=>turn(x,232,148,.034));part(x,80,77,()=>turn(x,159,164,-.105));x.restore()};
 const ridge=p=>p[2]&&p[0]<154&&(p[1]<194||p[0]<124.6);
 const mask=x=>{x.save();x.clip(BIRD);x.fillStyle=INK;x.beginPath();x.ellipse(218,174,40,26,0,0,7);x.fill();x.restore();eye(x,YEL)};
@@ -35,7 +35,7 @@ function feather(x,body,back,fade){
  // the solid part, faded out by drawing it only above the neck line
  x.save();x.beginPath();x.moveTo(80,90);x.lineTo(330,90);x.lineTo(312,196);x.quadraticCurveTo(262,240,150,252);x.lineTo(80,252);x.closePath();x.clip();solid(x,body);x.restore();
  x.save();x.beginPath();x.rect(80,90,440,440);x.clip();
- for(const row of ROWS)for(const[X,Y,w,u,t]of row){const f=Math.max(0,Math.min(1,(t-.5)/.3)),r=w*(.76-.35*Math.pow(f,.62));if(t<.5)continue;if(fade&&Y>fade[0]&&fade[1]-Y<=0)continue;const fk=fade?Math.min(1,(fade[1]-Y)/(fade[1]-fade[0])):1;const lt=u<.004+.05*Math.min(1,Math.max(0,t-.45)/.25);dot(x,X,Y,r*Math.sqrt(fk),lt?SKY:body)}
+ for(const row of ROWS)for(const[X,Y,w,u,t]of row){const f=Math.max(0,Math.min(1,(t-.5)/.3)),r=w*(.76-.35*Math.pow(f,.62));if(t<.5)continue;if(fade&&Y>fade[0]&&fade[1]-Y<=0)continue;const fk=fade?Math.min(1,(fade[1]-Y)/(fade[1]-fade[0])):1;const lt=u<.004+.05*Math.min(1,Math.max(0,t-.45)/.25);dot(x,X,Y,r*Math.sqrt(fk),lt?LIGHT:body)}
  x.restore();
 }
 const sunDots=(x,cx,cy,R0,k)=>{for(let r=R0,i=0;r>4;r-=k,i++){const n=Math.round(2*Math.PI*r/k);for(let j=0;j<n;j++){const a=(j+(i%2)/2)/n*2*Math.PI,X=cx+r*Math.cos(a),Y=cy+r*Math.sin(a);if(!inB(X,Y)&&[0,1,2,3,4,5,6,7].every(q=>!inB(X+4.2*Math.cos(q*.785),Y+4.2*Math.sin(q*.785))))dot(x,X,Y,k*.37,HOT)}}};
@@ -48,13 +48,20 @@ const collect=fade=>{const o=[];const fake=new Proxy({},{get:(t,k)=>k in t?t[k]:
  for(let j=0,y=148;y<250;y+=5,j++)for(let X=110+(j%2)*3;X<320;X+=5.8)if(inB(X,y)&&y<262-(X-150)*.2&&[0,1,2,3,4,5,6,7].every(q=>inB(X+3.4*Math.cos(q*.785),y+3.4*Math.sin(q*.785))))o.push([X,y,2.6,INK]);return o};
 // the Eye of Horus as yellow dots
 const eyeDots=k=>{const o=[],P=EYE.map(e=>[new Path2D(e.d),e]);probe.lineCap='round';for(let j=0,y=154;y<196;y+=k*.866,j++)for(let X=186+(j%2)*k/2;X<252;X+=k)if(P.some(([p,e])=>{if(e.k){probe.lineWidth=e.k+.8;return probe.isPointInStroke(p,X,y)}return probe.isPointInPath(p,X,y,e.r)}))o.push([X,y,k*.48,YEL]);return o};
-// the white eagle in front of the Earth (D)
-function earth(x,back){const E=HSMGlobe,L=HSMLand,D=Math.PI/180,g=Math.PI*(3-Math.sqrt(5)),m=E.model(-44*D,.12,-.1),r=150,cx=306,cy=262;
+// the Earth that turns behind the white eagle
+let LANDV=null;
+function globe(x,turned,beat){const E=HSMGlobe,L=HSMLand,D=Math.PI/180,g=Math.PI*(3-Math.sqrt(5)),m=E.model(-44*D+turned,-.6,.1),r=150,cx=306,cy=262;
+ if(!LANDV){LANDV=[];for(let i=0;i<L.n;i++)if(parseInt(L.bits[i>>2],16)>>(3-(i&3))&1)LANDV.push(E.vec(Math.asin(1-2*(i+.5)/L.n),i*g%(2*Math.PI)))}
  let gr=x.createRadialGradient(cx,cy,r*.98,cx,cy,r*1.22);gr.addColorStop(0,'#6fa8e6aa');gr.addColorStop(.25,'#6fa8e640');gr.addColorStop(1,'#6fa8e600');x.fillStyle=gr;x.beginPath();x.arc(cx,cy,r*1.22,0,7);x.fill();
  gr=x.createRadialGradient(cx+r*.45,cy-r*.55,r*.1,cx+r*.2,cy-r*.25,r*1.3);gr.addColorStop(0,'#1c4a7c');gr.addColorStop(.55,'#0e2a4a');gr.addColorStop(1,'#050d1a');x.fillStyle=gr;x.beginPath();x.arc(cx,cy,r,0,7);x.fill();
- for(let i=0;i<L.n;i++)if(parseInt(L.bits[i>>2],16)>>(3-(i&3))&1){const v=E.apply(m,E.vec(Math.asin(1-2*(i+.5)/L.n),i*g%(2*Math.PI)));if(v[2]>0){const li=Math.max(0,Math.min(1,.55+.5*v[0]*.6+.5*v[1]*.8));dot(x,cx+v[0]*r,cy-v[1]*r,.9+1.35*Math.sqrt(v[2]),li>.72?'#a9cdf5':SKY,.25+.75*li)}}
+ for(const q of LANDV){const v=E.apply(m,q);if(v[2]>0){const li=Math.max(0,Math.min(1,.55+.5*v[0]*.6+.5*v[1]*.8));dot(x,cx+v[0]*r,cy-v[1]*r,.9+1.35*Math.sqrt(v[2]),li>.72?'#a9cdf5':SKY,.25+.75*li)}}
  x.strokeStyle='#bfdcff';x.globalAlpha=.75;x.lineWidth=1.1;x.beginPath();x.arc(cx,cy,r,-1.75,.35);x.stroke();x.globalAlpha=1;
- for(const[A,B]of[[23.59,58.41],[11.66,78.15],[12.97,77.59]]){const v=E.apply(m,E.vec(A*D,B*D)),X=cx+v[0]*r,Y=cy-v[1]*r;dot(x,X,Y,6.5,HOT,.28);dot(x,X,Y,2.7,HOT)}
- feather(x,'#f2f6fa',back);x.fillStyle=YEL;x.fill(ALM);eye(x,SP)}
-window.HSMEagle={BIRD,head,feather,sunDots,solid,eye,earth,place,collect,eyeDots,YEL,INK,HOT,SKY};
+
+ for(const[A,B,home]of[[23.59,58.41],[11.66,78.15],[12.97,77.59],[-33.87,151.21,1]]){const v=E.apply(m,E.vec(A*D,B*D)),f=Math.max(0,Math.min(1,v[2]/.25));if(!f)continue;const X=cx+v[0]*r,Y=cy-v[1]*r;
+  if(home){dot(x,X,Y,3.4*(1+beat*2.6),YEL,f*(1-beat)*.8);dot(x,X,Y,3.4,YEL,f)}else{dot(x,X,Y,6.5,HOT,.28*f);dot(x,X,Y,2.7,HOT,f)}}}
+// white eagle, no accent, yellow Eye of Horus, dark edge optional
+function white(x,back,edge){LIGHT='#f2f6fa';feather(x,'#f2f6fa',back);LIGHT=SKY;
+ if(edge){x.strokeStyle=INK;x.lineJoin=x.lineCap='round';for(const e of EYE){x.lineWidth=(e.k||0)+2;x.stroke(new Path2D(e.d))}}
+ eye(x,YEL)}
+window.HSMEagle={BIRD,head,feather,sunDots,solid,eye,globe,white,place,collect,eyeDots,YEL,INK,HOT,SKY};
 })();

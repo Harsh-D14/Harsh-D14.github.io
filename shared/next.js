@@ -137,6 +137,26 @@
     if (calm) draw(0); else whileVisible(cv, draw);
   })();
 
+  /* ---------------- the eagle by the contact details ---------------- */
+  (function () {
+    var cv = document.getElementById('eagle'), x = cv.getContext('2d'), A = window.HSMEagle, d, w, h, k, still, last = 0;
+    function layout() {
+      d = Math.min(devicePixelRatio || 1, 2); w = cv.clientWidth; h = cv.clientHeight; k = Math.max(w / 440, h / 414);
+      cv.width = w * d; cv.height = h * d;
+      still = document.createElement('canvas'); still.width = cv.width; still.height = cv.height;   // the eagle never changes, so draw him once
+      var c = still.getContext('2d'); c.scale(d, d); A.place(c, k, w - 520 * k, -76 * k, function () { A.white(c, '#14202b'); });
+      draw(last);
+    }
+    function draw(t) {
+      last = t; if (!w || !h) return;
+      x.setTransform(d, 0, 0, d, 0, 0); x.clearRect(0, 0, w, h);
+      A.place(x, k, w - 520 * k, -76 * k, function () { A.globe(x, calm ? 0 : t / 60000 * TAU, calm ? .4 : t % 2400 / 2400); });
+      x.setTransform(1, 0, 0, 1, 0, 0); x.drawImage(still, 0, 0);
+    }
+    layout(); new ResizeObserver(layout).observe(cv);
+    if (!calm) whileVisible(cv, draw);
+  })();
+
   /* ---------------- 2. the real Earth ---------------- */
   (function () {
     var sec = document.getElementById('earth'), cv = document.getElementById('globe'), space = document.getElementById('space'), sx = space.getContext('2d');
